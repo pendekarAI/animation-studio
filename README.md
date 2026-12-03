@@ -2,7 +2,7 @@
 
 **Ubah cerita menjadi video animasi bernarasi, lewat prompt Google Flow / Gemini Omni yang disusun Claude.**
 
-Berikan cerita, legenda, cerita rakyat, sejarah, profil tokoh, atau materi pelajaran. Claude memilihkan gaya, menyusun rencana adegan dalam bahasa sederhana, lalu menulis prompt lengkap untuk setiap adegan 10 detik: aset (style key, model sheet karakter, lokasi), narasi, teks di layar, transisi, sampai perakitan akhir. *Gratis untuk pemakaian non-komersial; pemakaian komersial perlu izin ([Lisensi](#lisensi)).*
+Berikan cerita, legenda, cerita rakyat, sejarah, profil tokoh, atau materi pelajaran. Claude memilihkan gaya, menyusun rencana adegan dalam bahasa sederhana, lalu menulis prompt lengkap untuk setiap adegan 10 detik: aset (style key, model sheet karakter, lokasi), narasi, teks di layar, transisi, sampai perakitan akhir. *Gratis dan bebas dipakai, termasuk untuk keperluan komersial ([Lisensi](#lisensi)).*
 
 > [!IMPORTANT]
 > **Dibuat untuk Claude.** Skill ini menulis prompt; videonya dibuat di Google Flow dengan Gemini Omni (butuh akun dan kredit Google Flow Anda sendiri). Untuk hasil terbaik, set effort ke **high** (di Claude Code, ketik `/effort high`).
@@ -76,20 +76,8 @@ claude plugin marketplace update megabagus-animation-studio
 
 ## Lisensi
 
-> [!WARNING]
-> **Tidak boleh dipakai untuk kepentingan komersial tanpa izin tertulis dari pemilik.**
+[MIT](LICENSE): bebas dipakai, diubah, dan dibagikan, termasuk untuk keperluan komersial, asal pemberitahuan hak cipta ikut disertakan.
 
-**Boleh, gratis:** pemakaian pribadi, belajar, riset, hobi, pendidikan non-berbayar, lembaga nirlaba, dan instansi pemerintah. Kredit dan file lisensi wajib ikut disertakan.
-
-**Perlu izin:** memasukkan skill atau skripnya ke produk atau layanan berbayar, menjual atau menyewakan skill ini, dan kursus berbayar yang menjadikan skill ini produknya.
-
-**Minta izin komersial:** buka [issue berjudul "Izin komersial"](https://github.com/pendekarAI/animation-studio/issues/new?title=Izin%20komersial), atau hubungi lewat [megabagus.id](https://megabagus.id).
-
-**Lisensi per bagian:**
-- **Skrip** (`scripts/` dan manifest plugin): [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
-- **Panduan dan prompt** (semua file `.md`, termasuk `SKILL.md`): [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt).
-- **Cerita, aset, dan video milik Anda** tetap milik Anda. Video dari Google Flow / Gemini Omni mengikuti ketentuan layanan Google.
-
-Detail ada di [LICENSE](LICENSE).
+Cerita, aset, dan video yang Anda buat tetap milik Anda. Video dari Google Flow / Gemini Omni mengikuti ketentuan layanan Google.
 
 Dibuat oleh [megabagus](https://github.com/pendekarAI).
