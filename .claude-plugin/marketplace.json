@@ -1,0 +1,17 @@
+{
+  "name": "megabagus-animation-studio",
+  "owner": {
+    "name": "Mega Bagus Herlambang (megabagus)",
+    "url": "https://github.com/pendekarAI"
+  },
+  "metadata": {
+    "description": "Skill Claude dari megabagus: Animation Studio, prompt Google Flow / Gemini Omni untuk video bernarasi dalam 30 gaya."
+  },
+  "plugins": [
+    {
+      "name": "animation-studio-megabagus",
+      "source": "./plugin",
+      "description": "Ubah cerita, legenda, sejarah, atau materi pelajaran menjadi prompt Google Flow / Gemini Omni untuk video bernarasi. 30 gaya dalam 5 kategori (kerajinan tangan, 2D ilustratif, 3D, Nusantara, film realistis) plus gaya X1 yang mengikuti gambar karakter Anda. Alur: pilih gaya, rencana, aset, prompt per adegan, review klip, perakitan."
+    }
+  ]
+}

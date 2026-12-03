@@ -1,0 +1,56 @@
+Animation Studio by Megabagus
+https://github.com/pendekarAI/animation-studio
+
+Required Notice: Copyright (c) 2026 Mega Bagus Herlambang (megabagus) (https://github.com/pendekarAI/animation-studio)
+
+RINGKASAN (Bahasa Indonesia, tidak mengikat; teks yang mengikat ada di bawah)
+
+- TIDAK BOLEH DIPAKAI UNTUK KEPENTINGAN KOMERSIAL TANPA IZIN TERTULIS DARI
+  PEMILIK (Mega Bagus Herlambang). Ini berlaku untuk skill, skrip, dan panduan
+  di repositori ini.
+- Boleh dipakai gratis untuk keperluan non-komersial: pribadi, belajar, riset,
+  hobi, pendidikan (sekolah, kampus, pelatihan tanpa bayaran), lembaga nirlaba,
+  dan instansi pemerintah, asal kredit dan file lisensi ini ikut disertakan.
+- Contoh pemakaian KOMERSIAL yang perlu izin: memasukkan skill atau skripnya ke
+  produk, layanan, atau aplikasi yang menghasilkan uang; menjual atau
+  menyewakan skill ini; pelatihan atau kursus berbayar yang mengajarkan skill
+  ini sebagai produknya.
+- Video yang Anda hasilkan lewat Google Flow / Gemini Omni mengikuti ketentuan
+  layanan Google, bukan lisensi ini. Isi cerita, aset, dan video milik Anda
+  tetap milik Anda.
+- Izin komersial bisa diminta ke pemilik (lihat bagian 3).
+
+------------------------------------------------------------------------------
+
+1. CODE — PolyForm Noncommercial License 1.0.0
+
+The software in this repository — the scripts in
+plugin/skills/animation-studio-megabagus/scripts/ and the plugin manifests —
+is licensed under the PolyForm Noncommercial License 1.0.0.
+Full text: LICENSES/PolyForm-Noncommercial-1.0.0.txt and
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Licensor: Mega Bagus Herlambang (megabagus)
+
+2. GUIDES AND PROMPTS — CC BY-NC 4.0
+
+All Markdown (.md) files in this repository, including the skill instructions
+(plugin/skills/animation-studio-megabagus/SKILL.md), are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License. Full
+text: LICENSES/CC-BY-NC-4.0.txt and
+https://creativecommons.org/licenses/by-nc/4.0/
+Attribution: "Animation Studio by Megabagus — https://github.com/pendekarAI/animation-studio"
+
+3. COMMERCIAL LICENSE
+
+Commercial use of any part of this repository is not permitted without prior
+written permission from the licensor. To request a commercial license, open an
+issue at https://github.com/pendekarAI/animation-studio/issues (title:
+"Izin komersial" / "Commercial license") or contact the licensor via
+https://megabagus.id.
+
+4. YOUR OWN CONTENT
+
+Stories, characters, images, and videos that you create while using the skill
+remain yours. They are not covered by this license. Videos generated with
+Google Flow / Gemini Omni are subject to Google's own terms.

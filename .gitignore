@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Hasil kerja (klip, aset) tidak ikut repo
+*-workspace/
+*.mp4
