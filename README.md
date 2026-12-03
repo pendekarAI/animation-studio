@@ -71,7 +71,7 @@ claude plugin marketplace update megabagus-animation-studio
 | Path | Isi |
 |---|---|
 | [`plugin/skills/animation-studio-megabagus/SKILL.md`](plugin/skills/animation-studio-megabagus/SKILL.md) | Instruksi utama untuk Claude: menu gaya, alur kerja, tempo, template prompt, katalog 30 gaya, panduan gaya realistis, catatan kegagalan, contoh teruji |
-| [`…/scripts/rakit_realistis.py`](plugin/skills/animation-studio-megabagus/scripts/rakit_realistis.py) | Menyambung klip, menyamakan keras suara (sekitar -16 LUFS), dan menambah kartu penutup |
+| [`…/scripts/rakit_realistis.py`](plugin/skills/animation-studio-megabagus/scripts/rakit_realistis.py) | Menyambung klip dengan L-cut (backsound mengalir di setiap sambungan, tanpa lubang senyap), menyamakan keras suara (sekitar -16 LUFS), dan menambah kartu penutup |
 | [`…/scripts/transkrip.py`](plugin/skills/animation-studio-megabagus/scripts/transkrip.py) | Transkripsi ucapan klip secara offline untuk memeriksa urutan dan pengulangan |
 
 ## Lisensi

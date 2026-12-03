@@ -675,7 +675,9 @@ ffmpeg -i lama.mp4 -i baru.mp4 -filter_complex "[0:v]trim=end_frame=L,setpts=(PT
 ```bash
 python scripts/rakit_realistis.py --keluaran hasil.mp4 --baris1 "[kalimat 1]" --baris2 "[kalimat 2]" adegan1.mp4 adegan2.mp4 adegan3.mp4 adegan4.mp4
 ```
-Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS) dan membuat kartu penutup 3,5 detik dari frame terakhir yang diburamkan.
+Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS), menyambung klip dengan **L-cut**, dan membuat kartu penutup 3,5 detik dari frame terakhir yang diburamkan.
+- **L-cut di setiap sambungan (default `--tumpang 0.6`):** setiap klip Omni membawa musiknya sendiri, dan awal klip biasanya hampir senyap selama ±0,3 detik. Kalau disambung biasa, musik putus lalu ada lubang senyap tepat di potongan gambar (R-8). Skrip memulai audio klip berikutnya sekitar 0,6 detik lebih awal di bawah ekor musik klip sebelumnya, memudarkan ekor itu dengan kurva lembut, lalu membuang awal klip berikutnya yang senyap dari gambar, sehingga potongan gambar jatuh tepat sebelum suaranya masuk. Gambar dan suara tetap sinkron; total durasi berkurang sekitar 0,6 detik per sambungan. Tumpang dikurangi otomatis kalau ucapan klip sebelumnya berakhir terlalu dekat dengan ujung klip. Baca baris `sambungan ...` di keluaran skrip, lalu periksa dengan `scripts/transkrip.py` bahwa semua baris tetap terdengar utuh.
+- Klip berukuran berbeda (mis. 1920×1080 dan 1280×720) diperkecil ke ukuran terkecil. Fps dan rasio harus sama.
 - **Tidak ada label di layar** kecuali user memintanya.
 - Ukuran teks penutup 42 px pada lebar 720; teks yang lebih besar mepet ke tepi di ponsel yang ramping.
 - Kartu penutup tidak bersuara; beri tahu user.
@@ -723,6 +725,7 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS) dan membuat kartu penu
 | R-5 | Tokoh menggerakkan mulut di beat narasi lalu berhenti di tengah kalimat | Muncul setelah blok suara dibuat rinci; kunci mulut hanya ditulis sekali | Kunci mulut di setiap beat; atau pakai gambar klip lama + suara klip baru |
 | R-6 | Bangunan menjadi lebih besar atau penuh barang di adegan penutup | Tidak ada kunci bentuk | "persis seperti gambar acuan, tidak diperbesar, tanpa tambahan" |
 | R-7 | Tulisan penutup mepet ke tepi layar | Ukuran 50 px pada lebar 720 | 42 px |
+| R-8 | Backsound putus dan tidak mengalir di sambungan antaradegan | Klip disambung biasa: musik klip pertama berhenti di ujungnya, awal klip berikutnya ±0,3 detik hampir senyap (-45 dB), lalu musik yang berbeda masuk | L-cut: `rakit_realistis.py` menumpangkan audio ±0,6 detik dan membuang awal yang senyap dari gambar (lihat Perakitan realistis) |
 
 ## Antisipasi (belum teruji)
 - Nama studio atau judul film di prompt bisa ditolak atau menarik hasil ke tokoh terkenal.
@@ -742,7 +745,7 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS) dan membuat kartu penu
 6. Aksi terlewat → U9.
 7. Statis → U10.
 8. Diblokir atau aset abu-abu → U14, U15.
-9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; mulut ikut bicara → R-5; tokoh tampak seperti orang lain saat membelakangi kamera → tampak belakang di model sheet (modul R1) dan Aturan prompt nomor 8.
+9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; backsound putus di sambungan → R-8; mulut ikut bicara → R-5; tokoh tampak seperti orang lain saat membelakangi kamera → tampak belakang di model sheet (modul R1) dan Aturan prompt nomor 8.
 
 ---
 
