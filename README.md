@@ -35,13 +35,15 @@ Buatkan video animasi 40 detik tentang kisah Malin Kundang untuk anak-anak.
    - **Langkah 2:** prompt aset: style key, model sheet karakter, dan lokasi.
    - **Langkah 3:** prompt adegan 10 detik yang siap ditempel ke Flow.
    - **Langkah 4–5:** generate satu adegan, unggah klipnya, Claude memeriksa lewat contact sheet dan memberi perbaikan.
-   - **Langkah 6:** perakitan klip menjadi satu video dengan ffmpeg.
+   - **Langkah 6:** perakitan klip menjadi satu video, belum bermusik, untuk Anda setujui.
+   - **Langkah 7:** prompt musik untuk seluruh film, lalu musik dipasang sekali di akhir supaya mengalir dari awal sampai kartu penutup.
 
 Prinsip yang dipegang skill ini:
 - **Gaya boleh, tokoh tidak.** Tidak meniru tokoh, studio, atau merek mana pun.
 - **Rencana dulu, baru prompt.**
 - **Satu adegan = satu generasi 10 detik**, 3–4 beat per adegan, setiap beat punya satu baris ucapan.
 - **Fakta dari sumber**, bukan karangan Omni.
+- **Klip tanpa musik, musik dipasang terakhir.** Musik bawaan setiap klip berbeda dan tidak menyatu saat disambung.
 - **Topik sensitif ditulis netral**, dan gaya realistis punya batas tambahan (tidak meniru orang nyata, tidak menggambarkan nabi).
 
 ## Install
@@ -71,7 +73,7 @@ claude plugin marketplace update megabagus-animation-studio
 | Path | Isi |
 |---|---|
 | [`plugin/skills/animation-studio-megabagus/SKILL.md`](plugin/skills/animation-studio-megabagus/SKILL.md) | Instruksi utama untuk Claude: menu gaya, alur kerja, tempo, template prompt, katalog 30 gaya, panduan gaya realistis, catatan kegagalan, contoh teruji |
-| [`…/scripts/rakit_realistis.py`](plugin/skills/animation-studio-megabagus/scripts/rakit_realistis.py) | Menyambung klip dengan L-cut (backsound mengalir di setiap sambungan, tanpa lubang senyap), menyamakan keras suara (sekitar -16 LUFS), dan menambah kartu penutup |
+| [`…/scripts/rakit_realistis.py`](plugin/skills/animation-studio-megabagus/scripts/rakit_realistis.py) | Menyambung klip dengan L-cut (tanpa lubang senyap di sambungan), menyamakan keras suara (sekitar -16 LUFS), menambah kartu penutup, dan memasang satu musik untuk seluruh video (`--musik`, ±6 dB di bawah narasi dengan ducking) |
 | [`…/scripts/transkrip.py`](plugin/skills/animation-studio-megabagus/scripts/transkrip.py) | Transkripsi ucapan klip secara offline untuk memeriksa urutan dan pengulangan |
 
 ## Lisensi

@@ -1,8 +1,17 @@
-"""Gabungkan klip gaya realistis: samakan keras suara, sambung dengan L-cut, lalu tambah kartu penutup.
+"""Gabungkan klip: samakan keras suara, sambung dengan L-cut, tambah kartu penutup, lalu pasang musik.
 
-Pakai:
-  python rakit_realistis.py --keluaran hasil.mp4 --baris1 "Hidup adalah perjuangan." \
-         --baris2 "Jangan menyerah." adegan1.mp4 adegan2.mp4 adegan3.mp4
+Pakai (dipakai untuk semua gaya, bukan hanya realistis):
+  1) Rakit tanpa musik dulu, untuk disetujui user:
+     python rakit_realistis.py --keluaran rakitan.mp4 --baris1 "Hidup adalah perjuangan." \
+            --baris2 "Jangan menyerah." adegan1.mp4 adegan2.mp4 adegan3.mp4
+  2) Setelah disetujui dan musiknya ada, rakit ulang dengan klip dan teks yang sama, ditambah:
+            --musik musik.mp3 [--musik-mulai 0] [--musik-db -3.5]
+
+--musik memasang satu lagu di seluruh video, termasuk di bawah kartu penutup. Keras musik diatur
+--musik-db dari target narasi (default -3,5 dB), lalu musik diturunkan otomatis sekitar 3 dB saat
+ada suara (ducking), sehingga saat narator bicara musik ±6 dB di bawahnya: jelas terdengar, tidak
+menutupi narasi. Musik dimulai dengan fade-in 0,8 detik dan diakhiri fade-out 3 detik. Musik harus
+lebih panjang dari video; --musik-mulai melewati bagian awal lagu.
 
 Di setiap sambungan, audio klip berikutnya dimulai sedikit lebih awal (--tumpang, default 0,6 detik)
 di bawah ekor musik klip sebelumnya, yang dipudarkan dengan kurva lembut. Awal klip berikutnya yang
@@ -40,9 +49,16 @@ def probe(path):
     return s["width"], s["height"], s["r_frame_rate"], int(s["nb_read_frames"])
 
 
-def loudness(path):
-    log = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"]).stderr
+def loudness(path, start=0.0, seconds=None):
+    cut = ["-ss", f"{start:.3f}"] + (["-t", f"{seconds:.3f}"] if seconds else [])
+    log = run(["ffmpeg", "-hide_banner", "-nostats", *cut, "-i", path, "-vn", "-af", "ebur128",
+               "-f", "null", "-"]).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
+def duration(path):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).stdout
+    return float(out.strip())
 
 
 def levels(path, start, seconds, window):
@@ -90,10 +106,15 @@ def main():
     ap.add_argument("--baris2")
     ap.add_argument("--font")
     ap.add_argument("--tumpang", type=float, default=0.6, help="detik tumpang audio di setiap sambungan (0 = sambung biasa)")
+    ap.add_argument("--musik", help="file musik untuk seluruh video (dipasang setelah rakitan disetujui)")
+    ap.add_argument("--musik-mulai", type=float, default=0.0, help="detik di lagu tempat musik mulai dipakai")
+    ap.add_argument("--musik-db", type=float, default=-3.5, help="keras musik relatif terhadap narasi, sebelum ducking")
     args = ap.parse_args()
 
     if os.path.exists(args.keluaran):
         sys.exit(f"sudah ada, tidak ditimpa: {args.keluaran}")
+    if args.musik and not os.path.exists(args.musik):
+        sys.exit(f"musik tidak ditemukan: {args.musik}")
     info = [probe(p) for p in args.klip]
     if len({i[2] for i in info}) != 1:
         sys.exit(f"fps klip berbeda: {[i[2] for i in info]}")
@@ -173,10 +194,30 @@ def main():
                          f"format=yuva420p,fade=t=in:st=0:d=0.8:alpha=1[kabur];[tajam][kabur]overlay=format=auto"
                          f"{texts},format=yuv420p[vc]")
             parts.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{CARD_SECONDS}[ac]")
-            parts.append("[vm][am][vc][ac]concat=n=2:v=1:a=1[v][a]")
+            parts.append("[vm][am][vc][ac]concat=n=2:v=1:a=1[v][an]")
+            total += CARD_SECONDS
         else:
             parts.append("[vm]null[v]")
-            parts.append("[am]anull[a]")
+            parts.append("[am]anull[an]")
+
+        if args.musik:
+            available = duration(args.musik) - args.musik_mulai
+            if available < total - 0.05:
+                sys.exit(f"musik terlalu pendek: tersisa {available:.1f} s dari detik {args.musik_mulai}, "
+                         f"video {total:.1f} s. Buat musik yang lebih panjang atau kurangi --musik-mulai.")
+            gain = TARGET_LUFS + args.musik_db - loudness(args.musik, args.musik_mulai, total)
+            idx = len([x for x in inputs if x == "-i"])
+            inputs += ["-ss", f"{args.musik_mulai:.3f}", "-t", f"{total:.3f}", "-i", args.musik]
+            parts.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,"
+                         f"volume={gain:.2f}dB,equalizer=f=2000:t=q:w=1:g=-2,"
+                         f"afade=t=in:d=0.8,afade=t=out:st={max(0.0, total - 3):.6f}:d=3,apad,atrim=0:{total:.6f}[mus]")
+            parts.append("[an]asplit[suara][kunci]")
+            parts.append("[mus][kunci]sidechaincompress=threshold=0.03:ratio=1.2:attack=30:release=500:knee=4[redam]")
+            parts.append("[suara][redam]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=false[a]")
+            print(f"musik: {os.path.basename(args.musik)} disesuaikan {gain:+.1f} dB, "
+                  f"dipakai dari detik {args.musik_mulai:.1f} sepanjang {total:.1f} s")
+        else:
+            parts.append("[an]anull[a]")
 
         subprocess.run(["ffmpeg", "-v", "error", *inputs, "-filter_complex", ";".join(parts),
                         "-map", "[v]", "-map", "[a]", "-r", rate, "-c:v", "libx264", "-preset", "medium",

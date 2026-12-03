@@ -11,7 +11,7 @@ Skill ini menggabungkan `omni-storybook-by-megabagus` (kolase kerajinan) dan `pi
 
 Bagian di file ini:
 - **Menu gaya** dan **Katalog gaya** (Langkah 0 dan 2–3)
-- **Alur kerja** (Langkah 0–6)
+- **Alur kerja** (Langkah 0–7; musik dipasang terakhir di Langkah 7)
 - **Tempo**: durasi, adegan, batas kata
 - **Template prompt umum**: diisi dengan slot dari modul gaya
 - **Panduan khusus gaya realistis** (R1 dan X1 realistis; mengalahkan aturan umum bila berbeda)
@@ -80,6 +80,7 @@ Tampilkan menu ini sebagai langkah pertama setiap kali skill dijalankan (kecuali
 7. **Omni tidak menerima input audio.** Omni membuat suara narator dan tokoh sendiri, jadi semua ucapan ditulis di dalam prompt. Jangan merencanakan lip sync ke rekaman yang sudah ada.
 8. **Topik sensitif ditulis netral.** Nama tempat suci yang nyata, landmark keagamaan, dan kata bernuansa konflik (membebaskan, pasukan, pembantaian, darah, senjata) bisa membuat prompt atau aset diblokir Flow. Pakai sebutan generik di prompt, tulis kunci kondisi dengan kalimat positif ("suasana damai"), dan tambahkan nama aslinya sebagai teks di editor saat perakitan.
 9. **Gaya realistis punya batas tambahan.** Jangan membuat tampilan realistis yang meniru orang nyata yang masih hidup atau dikenal publik (politisi, selebritas, tokoh agama masa kini), dan jangan memakai foto orang nyata sebagai referensi, kecuali lewat X1 untuk foto user sendiri atau orang yang sudah memberi izin, dan tidak pernah untuk tokoh publik. Tokoh sejarah boleh, sebagai interpretasi aktor fiktif. Jangan menggambarkan nabi; untuk tokoh agama yang sensitif, tampilkan dari belakang atau sebagai siluet. Jangan membuat rekaman realistis dari peristiwa berita nyata yang bisa dikira rekaman asli. Jangan menempelkan label "Ilustrasi AI" atau "Dramatisasi" di layar kecuali user memintanya. Sebagai gantinya, saat menyerahkan video bergaya realistis, ingatkan user untuk mengaktifkan penanda "konten buatan AI" di platform saat mengunggah. Untuk dramatisasi sejarah atau tema yang bisa disangka peristiwa nyata, sarankan label di layar satu kali dan ikuti keputusan user.
+10. **Klip tanpa musik; musik dipasang terakhir.** Setiap prompt adegan meminta klip tanpa musik latar (hanya ucapan dan efek suara pelan), karena musik bawaan setiap klip berbeda dan tidak menyatu saat disambung (R-8). Satu musik untuk seluruh film dibuat dan dipasang setelah rakitan tanpa musik disetujui user (Langkah 7).
 
 ---
 
@@ -98,6 +99,7 @@ Tampilkan menu ini sebagai langkah pertama setiap kali skill dijalankan (kecuali
    - **Dialog tokoh:** Tidak (default) atau Ya (maksimal satu baris pendek per adegan).
    - **Narator:** deskripsi suara dan bahasanya.
    - **End card:** nama channel atau ajakan, ditambahkan saat perakitan.
+   - **Musik:** suasana yang diinginkan (mis. hangat dan penuh harapan, tegang lalu lega). Musik baru dibuat di Langkah 7, setelah rakitan disetujui; klip video sendiri dibuat tanpa musik.
 4. Untuk konten sejarah atau edukasi, fakta berasal dari user atau pencarian web. Jangan biarkan Omni mengarang tanggal, nama, atau angka. Jangan melebih-lebihkan fakta dalam narasi.
 
 ### Langkah 1: Cerita dan naskah (bahasa sederhana, belum ada prompt)
@@ -153,7 +155,7 @@ Kalau user mengunggah klip, buat contact sheet (lihat perintah di bawah) dan per
 - **Cerita:** aksi setiap beat terjadi.
 - **Gerak:** tidak ada bagian yang membeku, transisi terjadi.
 - **Teks:** kata benar, beat benar, terbaca, kata sorot berwarna penuh, gaya huruf sama dengan adegan lain, tidak menutupi wajah.
-- **Audio:** Claude tidak bisa mendengar audio. Minta user memastikan setiap baris diucapkan satu kali, sesuai urutan, oleh pembicara yang benar, dan angka dibaca dengan benar.
+- **Audio:** Claude tidak bisa mendengar audio. Minta user memastikan setiap baris diucapkan satu kali, sesuai urutan, oleh pembicara yang benar, angka dibaca dengan benar, dan **tidak ada musik latar** di klip. Bantu dengan angka: ukur level di jeda antarbaris (letak jeda dari `scripts/transkrip.py`); jeda yang tetap di atas sekitar -40 dB biasanya berarti ada musik atau suasana yang terlalu keras. Kalau klip tetap bermusik, generate ulang dengan kalimat larangan musik yang lebih tegas (lihat Antisipasi).
 
 Untuk memeriksa detail, ambil frame resolusi penuh atau crop di detik tertentu (mis. untuk memastikan isi ayunan atau warna sorot).
 
@@ -161,8 +163,20 @@ Kalau ada yang gagal, cari penyebabnya di Catatan kegagalan, ubah prompt, genera
 
 **Referensi kostum dari klip jadi:** kalau tokoh di satu adegan sudah tepat, potong satu frame seluruh badan tokoh itu dari klipnya (buang teks, landmark, dan tokoh lain), kirim ke user, dan minta diunggah ke Flow sebagai aset tambahan (mis. `Salahuddin-Kostum`). Lampirkan bersama model sheet di adegan berikutnya.
 
-### Langkah 6: Perakitan
-Kalau user mengunggah semua klip, Claude bisa menggabungkannya sendiri dengan ffmpeg (lihat perintah perakitan): sambung klip berurutan, tambahkan teks tambahan (mis. nama asli tempat yang tidak boleh ditulis di prompt), lalu end card kalau user memberi isinya. Atur waktu teks tambahan berdasarkan frame: tampilkan hanya saat teks bawaan Omni sudah diam, dan hilangkan sebelum kamera berayun. Pertahankan resolusi asli klip, jangan diperbesar.
+### Langkah 6: Perakitan (tanpa musik)
+Kalau user mengunggah semua klip, Claude menggabungkannya sendiri dengan `scripts/rakit_realistis.py` (dipakai untuk semua gaya, lihat Perakitan realistis): sambung klip berurutan dengan L-cut, samakan keras suara, lalu end card kalau user memberi isinya. Teks tambahan (mis. nama asli tempat yang tidak boleh ditulis di prompt) ditambahkan dengan perintah perakitan ffmpeg di bawah. Atur waktu teks tambahan berdasarkan frame: tampilkan hanya saat teks bawaan Omni sudah diam, dan hilangkan sebelum kamera berayun. Pertahankan resolusi asli klip, jangan diperbesar.
+
+Rakitan ini **belum bermusik**. Serahkan ke user dan minta persetujuan atas urutan, potongan, ucapan, dan durasinya. Musik baru dibuat setelah rakitan disetujui, karena panjang dan titik penting musik mengikuti rakitan final.
+
+### Langkah 7: Musik (setelah rakitan disetujui)
+1. **Ukur rakitan final:** durasi total (termasuk kartu penutup) dan detik titik penting, mis. titik balik, klimaks, dan baris terakhir (dari `scripts/transkrip.py`).
+2. **Tulis prompt musik** untuk alat pembuat musik AI yang dipakai user (mis. Suno atau ElevenLabs Music), atau beri arahan kalau user memilih musik bebas royalti:
+   ```
+   Musik instrumental tanpa vokal dan tanpa lirik, panjang [durasi total + 5] detik, untuk video bernarasi [topik singkat]. Genre [genre], tempo sekitar [BPM] BPM, instrumen [2–4 instrumen]. Alur suasana: [awal, 0–X detik] → [titik balik sekitar detik X] → [klimaks sekitar detik Y] → penutup yang mengalir dan selesai dengan lembut (legato, bantalan akor, gema), bukan berhenti mendadak. Dinamika rendah sampai sedang dan nada tengah tidak padat agar narasi tetap jelas; tanpa ketukan drum keras dan tanpa efek tepuk tangan atau klik.
+   ```
+   Ingatkan user untuk memeriksa lisensi alat musiknya kalau video dipakai untuk keperluan komersial.
+3. **Pasang musik:** rakit ulang dengan klip dan teks yang sama, ditambah `--musik musik.mp3` (lihat Perakitan realistis). Musik otomatis diatur sekitar 6 dB di bawah narasi saat bicara, tetap terdengar jelas, dan terus mengalir di bawah kartu penutup sampai memudar di akhir.
+4. Simpan dengan nama baru, lalu minta user mendengarkan: musik terlalu keras atau pelan → `--musik-db` (mis. -2 atau -6); intro lagu terlalu panjang → `--musik-mulai`.
 
 ---
 
@@ -217,7 +231,7 @@ Karakter: @[Nama] ([Nama]), [deskripsi kanon, kata per kata]. [Figuran.]
 Aturan karakter: [hanya jika 2+ tokoh bernama: ciri eksklusif, siapa menyentuh benda kunci, siapa berbicara].
 Lokasi: [nama deskriptif], ditampilkan di @[File-Lokasi] ([File-Lokasi]): [deskripsi singkat].
 Aturan untuk seluruh adegan: [kunci kondisi; kalimat positif untuk hal sensitif].
-Ucapan: narator bersuara [deskripsi]. [Kalau dialog: [Nama] bersuara [deskripsi], mulutnya bergerak hanya saat ia berbicara.] Setiap baris di bawah diucapkan tepat satu kali, sesuai urutan, hanya oleh pembicara yang ditulis. Tidak ada ucapan lain. [Musik latar.]
+Ucapan: narator bersuara [deskripsi]. [Kalau dialog: [Nama] bersuara [deskripsi], mulutnya bergerak hanya saat ia berbicara.] Setiap baris di bawah diucapkan tepat satu kali, sesuai urutan, hanya oleh pembicara yang ditulis. Tidak ada ucapan lain. Tanpa musik latar sama sekali: tidak ada musik, lagu, atau nada instrumen apa pun, hanya ucapan dan efek suara pelan.
 Aturan teks: di setiap beat, frasa pendek setelah "Teks:" muncul sebagai [HURUF TEKS], berukuran besar, tersusun kata demi kata di sepertiga atas frame tanpa menutupi wajah, terbaca dengan jelas, dengan gaya huruf yang sama di semua adegan. Kata yang diberi warna berwarna pada seluruh hurufnya, dari huruf pertama sampai terakhir; jangan pernah mewarnai hanya sebagian kata. Jangan pernah menampilkan nama referensi, nama file, atau kata lain apa pun.
 (Mode Tanpa teks: "Jangan menampilkan teks, huruf, atau tulisan apa pun di layar.")
 
@@ -619,7 +633,7 @@ Berlaku untuk **R1** dan **X1 bergambar realistis**, dan mengalahkan aturan umum
    ```
    Suara narator, sama dari awal sampai akhir: [pria/perempuan] Indonesia berusia [usia] tahun, suara [bariton rendah / alto] yang hangat [ciri, mis. sedikit serak halus], logat Indonesia netral, tempo pelan, nada tenang seperti bercerita kepada anaknya. Direkam dekat mikrofon di ruangan studio yang sunyi: jernih, tanpa gema. Suaranya tidak meninggi, tidak berteriak, tidak dramatis, tidak berbisik, dan tidak berubah karena hujan atau pergantian tempat. [Nama] di beat bicara memakai suara yang sama persis dengan narator.
    ```
-4. **Musik di bawah narator, efek suara sangat pelan.** Hujan ditulis "hujan sangat pelan di kejauhan".
+4. **Tanpa musik latar, efek suara sangat pelan.** Musik dipasang terakhir (Langkah 7). Hujan ditulis "hujan sangat pelan di kejauhan".
 5. **Mulut dikunci di setiap beat narasi**, bukan hanya di aturan adegan: tambahkan "Mulutnya tertutup rapat, ia tidak berbicara." di akhir deskripsi visual tiap beat yang menampilkan wajah *(belum teruji per beat; aturan satu kali di awal adegan pernah gagal setelah blok suara dibuat rinci)*.
 6. **Hindari tangan yang memanipulasi benda di dekat kamera** (memasang tutup kaleng, membuka kemasan). Pindahkan perhatian dengan rack focus atau tatapan.
 7. **Arah aksi terhadap benda ditulis fisik** ("berjalan di depan sambil menarik gerobak dengan memegang pegangan kayunya"). Omni membuat "mendorong" menjadi menarik.
@@ -635,7 +649,7 @@ Aturan karakter: [jika 2+ tokoh bernama.]
 Lokasi: [nama deskriptif], ditampilkan di @[File-Lokasi] ([File-Lokasi]): [ciri yang harus tetap].
 Aturan untuk seluruh adegan: wajah dan pakaian sama di semua shot. [Bangunan/benda] persis seperti gambar acuan. Di beat narasi tidak ada tokoh yang mengucapkan kata apa pun.
 [Blok suara]
-Setiap baris di bawah diucapkan tepat satu kali, sesuai urutan, hanya oleh pembicara yang ditulis. Tidak ada ucapan lain, termasuk dari figuran. Musik latar [instrumen] lembut dan pelan, selalu di bawah suara narator. Efek suara dibuat sangat pelan.
+Setiap baris di bawah diucapkan tepat satu kali, sesuai urutan, hanya oleh pembicara yang ditulis. Tidak ada ucapan lain, termasuk dari figuran. Tanpa musik latar sama sekali: tidak ada musik, lagu, atau nada instrumen apa pun. Efek suara dibuat sangat pelan.
 Jangan menampilkan teks, huruf, atau tulisan apa pun di layar.
 
 Beat 1 (0–3,3 detik): [shot, satu gerakan kamera, aksi, akting halus]. Mulutnya tertutup rapat, ia tidak berbicara.
@@ -673,14 +687,18 @@ ffmpeg -i lama.mp4 -i baru.mp4 -filter_complex "[0:v]trim=end_frame=L,setpts=(PT
 
 ## Perakitan realistis
 ```bash
-python scripts/rakit_realistis.py --keluaran hasil.mp4 --baris1 "[kalimat 1]" --baris2 "[kalimat 2]" adegan1.mp4 adegan2.mp4 adegan3.mp4 adegan4.mp4
+# Langkah 6: rakitan tanpa musik, untuk disetujui
+python scripts/rakit_realistis.py --keluaran rakitan.mp4 --baris1 "[kalimat 1]" --baris2 "[kalimat 2]" adegan1.mp4 adegan2.mp4 adegan3.mp4 adegan4.mp4
+# Langkah 7: setelah disetujui, klip dan teks yang sama ditambah musik
+python scripts/rakit_realistis.py --keluaran final.mp4 --baris1 "[kalimat 1]" --baris2 "[kalimat 2]" --musik musik.mp3 adegan1.mp4 adegan2.mp4 adegan3.mp4 adegan4.mp4
 ```
-Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS), menyambung klip dengan **L-cut**, dan membuat kartu penutup 3,5 detik dari frame terakhir yang diburamkan.
-- **L-cut di setiap sambungan (default `--tumpang 0.6`):** setiap klip Omni membawa musiknya sendiri, dan awal klip biasanya hampir senyap selama ±0,3 detik. Kalau disambung biasa, musik putus lalu ada lubang senyap tepat di potongan gambar (R-8). Skrip memulai audio klip berikutnya sekitar 0,6 detik lebih awal di bawah ekor musik klip sebelumnya, memudarkan ekor itu dengan kurva lembut, lalu membuang awal klip berikutnya yang senyap dari gambar, sehingga potongan gambar jatuh tepat sebelum suaranya masuk. Gambar dan suara tetap sinkron; total durasi berkurang sekitar 0,6 detik per sambungan. Tumpang dikurangi otomatis kalau ucapan klip sebelumnya berakhir terlalu dekat dengan ujung klip. Baca baris `sambungan ...` di keluaran skrip, lalu periksa dengan `scripts/transkrip.py` bahwa semua baris tetap terdengar utuh.
+Skrip ini dipakai untuk semua gaya. Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS), menyambung klip dengan **L-cut**, membuat kartu penutup 3,5 detik dari frame terakhir yang diburamkan, dan dengan `--musik` memasang satu musik untuk seluruh video.
+- **Musik (`--musik`):** musik diatur `--musik-db` (default -3,5 dB) dari target narasi, lalu otomatis turun sekitar 3 dB saat ada suara (ducking). Hasil teruji dengan musik uji: saat narator bicara musik ±6 dB di bawahnya, jelas terdengar tetapi tidak menutupi narasi. Fade-in 0,8 detik, fade-out 3 detik di akhir, dan musik terus mengalir di bawah kartu penutup. Musik harus lebih panjang dari video; `--musik-mulai` melewati intro lagu. Skrip menolak musik yang terlalu pendek.
+- **L-cut di setiap sambungan (default `--tumpang 0.6`):** awal klip Omni biasanya hampir senyap selama ±0,3 detik, dan klip lama membawa musiknya sendiri. Kalau disambung biasa, suara putus lalu ada lubang senyap tepat di potongan gambar (R-8). L-cut tetap dipakai walaupun klip tanpa musik, agar suasana dan efek suara tersambung. Skrip memulai audio klip berikutnya sekitar 0,6 detik lebih awal di bawah ekor musik klip sebelumnya, memudarkan ekor itu dengan kurva lembut, lalu membuang awal klip berikutnya yang senyap dari gambar, sehingga potongan gambar jatuh tepat sebelum suaranya masuk. Gambar dan suara tetap sinkron; total durasi berkurang sekitar 0,6 detik per sambungan. Tumpang dikurangi otomatis kalau ucapan klip sebelumnya berakhir terlalu dekat dengan ujung klip. Baca baris `sambungan ...` di keluaran skrip, lalu periksa dengan `scripts/transkrip.py` bahwa semua baris tetap terdengar utuh.
 - Klip berukuran berbeda (mis. 1920×1080 dan 1280×720) diperkecil ke ukuran terkecil. Fps dan rasio harus sama.
 - **Tidak ada label di layar** kecuali user memintanya.
 - Ukuran teks penutup 42 px pada lebar 720; teks yang lebih besar mepet ke tepi di ponsel yang ramping.
-- Kartu penutup tidak bersuara; beri tahu user.
+- Tanpa `--musik`, kartu penutup tidak bersuara; dengan `--musik`, musik mengalir di bawahnya.
 - Pastikan fade-out di akhir tidak memotong kata terakhir.
 - Revisi disimpan dengan nama baru (`-v2`), versi lama tidak ditimpa.
 - Saat menyerahkan video, ingatkan penanda "konten buatan AI" di platform.
@@ -725,9 +743,11 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS), menyambung klip denga
 | R-5 | Tokoh menggerakkan mulut di beat narasi lalu berhenti di tengah kalimat | Muncul setelah blok suara dibuat rinci; kunci mulut hanya ditulis sekali | Kunci mulut di setiap beat; atau pakai gambar klip lama + suara klip baru |
 | R-6 | Bangunan menjadi lebih besar atau penuh barang di adegan penutup | Tidak ada kunci bentuk | "persis seperti gambar acuan, tidak diperbesar, tanpa tambahan" |
 | R-7 | Tulisan penutup mepet ke tepi layar | Ukuran 50 px pada lebar 720 | 42 px |
-| R-8 | Backsound putus dan tidak mengalir di sambungan antaradegan | Klip disambung biasa: musik klip pertama berhenti di ujungnya, awal klip berikutnya ±0,3 detik hampir senyap (-45 dB), lalu musik yang berbeda masuk | L-cut: `rakit_realistis.py` menumpangkan audio ±0,6 detik dan membuang awal yang senyap dari gambar (lihat Perakitan realistis) |
+| R-8 | Backsound putus dan tidak mengalir di sambungan antaradegan | Klip disambung biasa: musik klip pertama berhenti di ujungnya, awal klip berikutnya ±0,3 detik hampir senyap (-45 dB), lalu musik yang berbeda masuk | Klip dibuat tanpa musik dan satu musik dipasang setelah rakitan disetujui (Prinsip inti nomor 10, Langkah 7); L-cut `rakit_realistis.py` menumpangkan audio ±0,6 detik dan membuang awal yang senyap dari gambar (lihat Perakitan realistis) |
 
 ## Antisipasi (belum teruji)
+- Omni tetap menambahkan musik latar walaupun dilarang: tambahkan kalimat larangan di akhir blok suara dan di beat terakhir ("Tidak ada musik sama sekali; jeda antarbaris hanya berisi suara ruangan yang pelan") lalu generate ulang. Musik bawaan yang tersisa akan bertabrakan dengan musik Langkah 7.
+- Klip tanpa musik terasa kosong saat direview satu per satu: wajar, karena musik dipasang di akhir. Beri tahu user sejak awal.
 - Nama studio atau judul film di prompt bisa ditolak atau menarik hasil ke tokoh terkenal.
 - Gerak mulut tidak cocok saat dialog: maksimal satu dialog per adegan, ≤6 kata, satu pembicara per beat.
 - Kamera terlalu liar: satu gerakan kamera per beat.
@@ -745,7 +765,7 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS), menyambung klip denga
 6. Aksi terlewat → U9.
 7. Statis → U10.
 8. Diblokir atau aset abu-abu → U14, U15.
-9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; backsound putus di sambungan → R-8; mulut ikut bicara → R-5; tokoh tampak seperti orang lain saat membelakangi kamera → tampak belakang di model sheet (modul R1) dan Aturan prompt nomor 8.
+9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; backsound putus di sambungan atau klip masih bermusik → R-8 dan Antisipasi; mulut ikut bicara → R-5; tokoh tampak seperti orang lain saat membelakangi kamera → tampak belakang di model sheet (modul R1) dan Aturan prompt nomor 8.
 
 ---
 
