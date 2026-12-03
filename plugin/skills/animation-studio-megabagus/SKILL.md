@@ -115,7 +115,7 @@ Tunjukkan rencananya (tabel adegan, beat, ucapan, frasa teks, visual, momen akti
 ### Langkah 2: Aset (buat sebelum video apa pun)
 Gunakan template di bagian Template prompt umum, diisi dengan slot dari modul gaya:
 1. **Style key**: satu gambar dunia yang menentukan gaya, cahaya, dan palet.
-2. **Karakter**: satu model sheet per tokoh bernama (tampak depan dan tiga perempat, latar polos), dengan style key terlampir.
+2. **Karakter**: satu model sheet per tokoh bernama (tampak depan dan tiga perempat, latar polos), dengan style key terlampir. Gaya realistis memakai model sheet empat foto **termasuk tampak belakang** (lihat modul R1).
 3. **Lokasi**: satu gambar per lokasi, dengan style key terlampir.
 
 Aturan aset:
@@ -530,8 +530,9 @@ Preset **Drama hangat** sudah teruji (40 detik, 9:16). Preset lain belum. Templa
 - **Transisi:** **Match cut** (bentuk atau gerak yang sama menyambung dua shot); **Wipe benda lewat** (orang, kain, atau dahan lewat dekat lensa); **Whip pan**; **Dissolve cahaya** (cahaya matahari atau flare memutih lalu membuka shot berikutnya); **Rack focus** (lokasi sama saja); **Tembus objek** (kamera bergerak melewati pintu atau jendela).
 - **Pembuka khas:** establishing shot dari drone atau crane yang bergerak pelan di atas lokasi saat golden hour, lalu turun menuju tokoh.
 - **Style key:** "Still frame film sinematik fotorealistis: [latar umum], [preset grading], lensa anamorfik, depth of field dangkal. [Rasio]. Tanpa teks, tanpa orang." Isinya hanya suasana: jangan memuat bangunan atau benda utama yang punya aset lokasi sendiri, dan **jangan dilampirkan ke generasi adegan** (lihat R-1).
-- **Model sheet (pengganti template umum):** "Foto referensi karakter fotorealistis untuk casting film, dengan grading seperti gambar terlampir: [deskripsi kanon]. Tiga foto berdampingan: close-up wajah dari depan, close-up tiga perempat, dan seluruh badan, latar abu-abu studio polos, cahaya studio lembut. Orang fiktif, bukan orang nyata yang dikenal. Tanpa teks."
-- **Deskripsi kanon:** lebih detail daripada gaya animasi. Sebutkan bentuk wajah, warna kulit, bentuk hidung dan alis, warna dan panjang rambut atau janggut, satu ciri khas (tahi lalat, bekas luka kecil, kerutan dahi), tinggi dan postur, serta potongan pakaian.
+- **Model sheet (pengganti template umum), wajib empat foto termasuk tampak belakang:** "Foto referensi karakter fotorealistis untuk casting film, dengan grading seperti gambar terlampir: [deskripsi kanon]. Empat foto berdampingan dari kiri ke kanan: close-up wajah dari depan, close-up tiga perempat, seluruh badan dari depan, dan seluruh badan dari belakang. Di foto keempat orang yang sama berdiri membelakangi kamera dengan kepala lurus sehingga wajahnya tidak terlihat, memperlihatkan [rambut dari belakang] dan [pakaian bagian belakang]. Pakaian, tinggi, dan postur di foto ketiga dan keempat sama persis. Latar abu-abu studio polos, cahaya studio lembut. Orang fiktif, bukan orang nyata yang dikenal. Tanpa teks." Tanpa tampak belakang, Omni mengarang sendiri bagian belakang kepala, punggung, dan pakaian saat tokoh membelakangi kamera, sehingga tokoh tampak berganti orang.
+- **Tampak belakang susulan:** kalau model sheet sudah jadi tetapi tidak punya tampak belakang (mis. hanya tiga foto), jangan buat ulang seluruh sheet. Lampirkan sheet itu dan buat satu gambar tambahan, lalu simpan di Flow sebagai `[Nama]-Belakang`: "Foto referensi fotorealistis seluruh badan dari belakang dari orang yang sama persis seperti gambar terlampir: berdiri tegak membelakangi kamera, kepala lurus sehingga wajah tidak terlihat, [rambut dari belakang], [pakaian bagian belakang]. Pakaian, warna, warna kulit, tinggi, dan postur sama persis seperti gambar terlampir, tanpa tambahan apa pun. Latar abu-abu studio polos, cahaya studio lembut, grading sama. Tanpa teks." Periksa hasilnya terhadap foto seluruh badan dari depan: panjang dan warna rambut, warna dan potongan pakaian, ikat pinggang, alas kaki.
+- **Deskripsi kanon:** lebih detail daripada gaya animasi. Sebutkan bentuk wajah, warna kulit, bentuk hidung dan alis, warna dan panjang rambut atau janggut, satu ciri khas (tahi lalat, bekas luka kecil, kerutan dahi), tinggi dan postur, serta potongan pakaian. Tambahkan **ciri dari belakang**: bentuk rambut di belakang kepala dan tengkuk (mis. "rambut hitam pendek, bagian tengkuk dicukur rapi"), bagian belakang pakaian (mis. "punggung kemeja polos tanpa tulisan, ujung kemeja dimasukkan ke celana, ikat pinggang hitam terlihat melingkar"), dan alas kaki. Kalimat yang sama dipakai di prompt tampak belakang dan di setiap adegan.
 - **Palet usulan:** mengikuti preset grading.
 - **Hindari kata:** kartun, stylized, animasi, mata besar, proporsi kartun, CGI, 3D render, mainan, miniatur. Jangan pernah menulis nama aktor, selebritas, sutradara, atau judul film.
 - **Risiko (yang sudah terbukti ada di tabel R-1 sampai R-7; sisanya antisipasi):**
@@ -577,7 +578,7 @@ Gaya tidak dipilih dari katalog, tetapi dibedah dari gambar yang diunggah user. 
 6. **Tulis deskripsi kanon** dari gambar: wajah, mata, rambut, ciri khas (mis. kacamata bulat berbingkai hitam tebal), kostum dengan potongannya, properti, dan pengecualian untuk mencegah pergeseran.
 7. **Aset:**
    - Simpan gambar user di Flow **tanpa diubah** dengan nama `[Nama]-Ref`. Gambar ini dilampirkan di setiap generasi.
-   - Model sheet tambahan: "Model sheet dengan karakter persis seperti gambar terlampir, gaya dan jenis render yang sama: tampak samping, tampak belakang, tampak tiga perempat, dan tiga ekspresi (senang, kaget, berpikir), di atas latar polos. Tanpa teks." Periksa bahwa wajah dan kostum tidak berubah.
+   - Model sheet tambahan: "Model sheet dengan karakter persis seperti gambar terlampir, gaya dan jenis render yang sama: tampak samping, tampak belakang, tampak tiga perempat, dan tiga ekspresi (senang, kaget, berpikir), di atas latar polos. Tanpa teks." Periksa bahwa wajah dan kostum tidak berubah, dan bahwa tampak belakangnya benar-benar ada. Untuk gambar realistis, pakai model sheet empat foto dari modul R1 (termasuk seluruh badan dari belakang) dengan gambar user terlampir.
    - Style key: "Dunia satu bingkai penuh dalam gaya dan jenis render persis seperti gambar terlampir: [latar cerita]. [Rasio]. Tanpa teks, tanpa tokoh."
 8. **Varian gaya saja:** kalau user hanya ingin meniru gaya gambar dengan tokoh baru, jalankan langkah 1–5, lalu buat model sheet tokoh baru "dalam gaya dan jenis render persis seperti gambar terlampir".
 9. **Beberapa gambar sekaligus:** semua gambar harus satu jenis render. Kalau jenisnya berbeda, tanyakan mana yang menjadi gaya utama.
@@ -603,7 +604,7 @@ Berlaku untuk **R1** dan **X1 bergambar realistis**, dan mengalahkan aturan umum
 - Tanyakan sejak awal apakah user ingin tulisan penutup. Tulisan itu ditambahkan saat perakitan, bukan di prompt.
 
 ## Aset
-- **Model sheet** tiga foto (close-up depan, close-up tiga perempat, seluruh badan) rasio 16:9: wajah dan pakaian konsisten di semua adegan.
+- **Model sheet** empat foto (close-up depan, close-up tiga perempat, seluruh badan dari depan, **seluruh badan dari belakang**) rasio 16:9. Tiga foto pertama sudah teruji menjaga wajah dan pakaian konsisten di semua adegan. Foto keempat menjadi acuan saat tokoh membelakangi kamera *(belum teruji)*. Kalau user mengunggah model sheet tanpa tampak belakang, beri tahu dalam satu kalimat bahwa tampak belakangnya belum ada, lalu berikan prompt **Tampak belakang susulan** (modul R1) sebelum menulis prompt adegan.
 - **Style key hanya untuk suasana dan tidak dilampirkan ke adegan.** Di prompt adegan, cahaya dan warna ditulis dengan kata dari preset.
 - **Properti berulang** (mis. gerobak) dimasukkan ke gambar lokasi tempatnya muncul, lalu dideskripsikan sama di setiap adegan.
 - **Cocokkan keadaan benda di aset dengan aksi.** Kalau pintu di gambar sudah tertutup, tulis aksi menutup daun jendela, bukan menutup pintu.
@@ -622,9 +623,10 @@ Berlaku untuk **R1** dan **X1 bergambar realistis**, dan mengalahkan aturan umum
 5. **Mulut dikunci di setiap beat narasi**, bukan hanya di aturan adegan: tambahkan "Mulutnya tertutup rapat, ia tidak berbicara." di akhir deskripsi visual tiap beat yang menampilkan wajah *(belum teruji per beat; aturan satu kali di awal adegan pernah gagal setelah blok suara dibuat rinci)*.
 6. **Hindari tangan yang memanipulasi benda di dekat kamera** (memasang tutup kaleng, membuka kemasan). Pindahkan perhatian dengan rack focus atau tatapan.
 7. **Arah aksi terhadap benda ditulis fisik** ("berjalan di depan sambil menarik gerobak dengan memegang pegangan kayunya"). Omni membuat "mendorong" menjadi menarik.
+8. **Beat yang memperlihatkan punggung tokoh** (berjalan menjauh, menatap ke luar jendela, kamera mengikuti dari belakang): lampirkan model sheet empat foto atau `[Nama]-Belakang`, dan tulis di beat itu "tampak belakang tokoh persis seperti foto tampak belakang di model sheet: [ciri dari belakang dari deskripsi kanon]" *(belum teruji)*.
 
 ## Template adegan realistis (10 detik)
-Lampirkan hanya model sheet tokoh, referensi kostum, dan gambar lokasi.
+Lampirkan hanya model sheet tokoh (empat foto, atau tiga foto ditambah `[Nama]-Belakang`), referensi kostum, dan gambar lokasi.
 ```
 Film live-action sinematik yang fotorealistis: manusia nyata yang diperankan aktor, kulit dengan pori dan tekstur alami, rambut dan kain dengan detail nyata, gerak alami, direkam dengan kamera sinema digital, lensa 35mm dan 85mm, depth of field dangkal, butiran film halus. Bukan animasi, bukan kartun, bukan 3D render, bukan ilustrasi. [Preset]: [cahaya], kontras rendah, palet [4–5 warna].
 Gerak hidup di setiap frame: napas dan kedipan alami, [2–3 gerakan suasana]. Kamera selalu bergerak perlahan dan tidak pernah diam. Setiap pergantian shot memakai transisi yang dinamai di bawah, bukan potongan mendadak. [Rasio], subjek utama di sepertiga tengah dan bawah frame.
@@ -650,6 +652,7 @@ Selain Langkah 5:
 - **Frame resolusi penuh** di shot pembuka dan saat tokoh duduk: bentuk pakaian dan atap bangunan.
 - **Mulut:** potong area wajah 5–6 frame per detik di setiap beat narasi; bibir tidak boleh membentuk kata. Contact sheet 2 fps tidak cukup untuk ini.
 - **Benda yang disentuh tangan:** periksa frame demi frame di sekitar sentuhan.
+- **Shot dari belakang:** bandingkan frame resolusi penuh dengan foto tampak belakang: bentuk dan panjang rambut, tengkuk, punggung pakaian, ikat pinggang, alas kaki.
 - **Ucapan:** kalau komputer punya faster-whisper, jalankan `scripts/transkrip.py klip.mp4` untuk memeriksa urutan dan pengulangan. Ini tidak menilai warna suara.
 - **Warna suara:** Claude tidak bisa menilainya, dan tinggi nada yang sama tidak menjamin suaranya terdengar sama. **Mulai Adegan 2, setiap klip lolos, sambung semua klip yang sudah ada menjadi pratinjau** (`scripts/rakit_realistis.py` tanpa `--baris1`) dan minta user mendengarkan perpindahannya **sebelum** generate adegan berikutnya. Pada proyek teruji, suara berbeda baru ketahuan setelah video selesai digabung.
 
@@ -728,6 +731,7 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS) dan membuat kartu penu
 - Emosi datar: tulis emosi dan urutan antisipasi → aksi → reaksi.
 - Gaya 2D berubah menjadi semi-3D: tegaskan "2D datar, bukan 3D".
 - Gaya realistis (R1) bergeser menjadi semi-animasi, atau wajah tokoh berubah antaradegan: lihat Risiko di modul R1. (Tidak terjadi pada proyek teruji yang memakai model sheet dan referensi kostum.)
+- Tokoh realistis yang membelakangi kamera tampak seperti orang lain (rambut, punggung pakaian, atau postur berbeda) karena model sheet tidak punya tampak belakang: pakai model sheet empat foto atau `[Nama]-Belakang`, dan Aturan prompt nomor 8 di Panduan khusus gaya realistis.
 
 ## Mendiagnosis klip yang buruk
 1. Gaya atau tempat salah → U1, U19, risiko di modul gaya.
@@ -738,7 +742,7 @@ Skrip menyamakan keras suara tiap klip (sekitar -16 LUFS) dan membuat kartu penu
 6. Aksi terlewat → U9.
 7. Statis → U10.
 8. Diblokir atau aset abu-abu → U14, U15.
-9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; mulut ikut bicara → R-5.
+9. Khusus realistis: bangunan atau pakaian berubah → R-1, R-2, R-6; benda di tangan janggal → R-3; suara beda → R-4; mulut ikut bicara → R-5; tokoh tampak seperti orang lain saat membelakangi kamera → tampak belakang di model sheet (modul R1) dan Aturan prompt nomor 8.
 
 ---
 
